@@ -6,6 +6,7 @@ from pathlib import Path
 # read the csv and transform it into a database
 def load_csv(csv_file):
     df = pd.read_csv(csv_file)
+    df.columns = df.columns.str.strip()
     return df
 
 # get the table name from the csv file name

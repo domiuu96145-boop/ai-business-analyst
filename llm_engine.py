@@ -49,6 +49,5 @@ if __name__ == "__main__":
     print(sql_query)
 
     result = execute_sql(sql_query)
-
     print("\nQuery Result:")
     print(result)
