@@ -1,0 +1,58 @@
+Question: 找出消费金额高于所有客户平均消费的客户。
+
+SQL:
+SELECT c.CustomerID, c.CompanyName, SUM(od.UnitPrice * od.Quantity) AS TotalSpent
+FROM Customers c
+JOIN Orders o ON c.CustomerID = o.CustomerID
+JOIN "Order Details" od ON o.OrderID = od.OrderID
+GROUP BY c.CustomerID
+HAVING SUM(od.UnitPrice * od.Quantity) > (SELECT AVG(TotalSpent) FROM (SELECT SUM(od2.UnitPrice * od2.Quantity) AS TotalSpent FROM Customers c2 JOIN Orders o2 ON c2.CustomerID = o2.CustomerID JOIN "Order Details" od2 ON o2.OrderID = od2.OrderID GROUP BY c2.CustomerID));
+
+Result:
+CustomerID                        CompanyName  TotalSpent
+     ANATR Ana Trujillo Emparedados y helados  5534356.65
+     BERGS                 Berglunds snabbköp  4835439.10
+     BOLID          Bólido Comidas preparadas  5399129.39
+     BOTTM              Bottom-Dollar Markets  5066008.44
+     BSBEV                      B's Beverages  6154115.34
+     CHOPS                  Chop-suey Chinese  4989696.41
+     COMMI                   Comércio Mineiro  4992489.53
+     CONSH              Consolidated Holdings  4931207.19
+     FAMIA                 Familia Arquibaldo  4896111.77
+     FOLIG                  Folies gourmandes  5505502.85
+     FRANR                France restauration  5180799.40
+     FRANS                     Franchi S.p.A.  4943582.11
+     GOURL                Gourmet Lanchonetes  5552597.90
+     GREAL            Great Lakes Food Market  4902013.69
+     HANAR                      Hanari Carnes  5099201.34
+     HILAA                   HILARION-Abastos  4842167.23
+     HUNGC         Hungry Coyote Import Store  5698023.67
+     ISLAT                     Island Trading  4885549.18
+     LAZYK               Lazy K Kountry Store  4942067.56
+     LETSS                  Let's Stop N Shop  5462611.57
+     LILAS                  LILA-Supermercado  5439186.80
+     MAGAA       Magazzini Alimentari Riuniti  4834337.09
+     MEREP                     Mère Paillarde  4880810.49
+     MORGK             Morgenstern Gesundkost  5349089.59
+     OTTIK                 Ottilies Käseladen  4911884.70
+     PERIC          Pericles Comidas clásicas  5071822.53
+     PICCO                   Piccolo und mehr  5369557.36
+     PRINI             Princesa Isabel Vinhos  5437042.71
+     QUEEN                      Queen Cozinha  5064050.46
+     QUICK                         QUICK-Stop  4946181.57
+     RANCH                      Rancho grande  5559110.08
+     RICAR                 Ricardo Adocicados  5524990.91
+     RICSU                 Richter Supermarkt  4834918.97
+     SPECD               Spécialités du monde  5298269.65
+     THEBI                     The Big Cheese  4830860.98
+     THECR                    The Cracker Box  4997732.41
+     TORTU                Tortuga Restaurante  5278083.97
+     TRADH             Tradição Hipermercados  5087551.37
+     VAFFE                       Vaffeljernet  4941680.66
+     VALON                                 IT  4925094.61
+     VICTE               Victuailles en stock  5277440.73
+     WANDK                  Die Wandernde Kuh  4855841.05
+     WELLI             Wellington Importadora  5334320.19
+
+Insight:
+The query identified 43 high-value customers whose total spending exceeds the overall customer average, indicating a broad base of top-tier accounts. This suggests a healthy concentration of revenue among a substantial group, but also highlights a potential risk if these key clients were lost. The company should consider targeted retention strategies for this segment to protect a significant portion of its revenue stream.

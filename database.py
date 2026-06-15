@@ -36,7 +36,7 @@ def get_schema(db_path="database/data.db"):
     schema_text = ""
 
     for table_name in tables["name"]:
-        columns = pd.read_sql(f"PRAGMA table_info({table_name});", conn)
+        columns = pd.read_sql(f'PRAGMA table_info("{table_name}");', conn)
 
         schema_text += f"Table: {table_name}\n"
         for _, row in columns.iterrows():
