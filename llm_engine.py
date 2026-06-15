@@ -2,40 +2,52 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 
+
 load_dotenv()
 
 client = OpenAI(
     api_key=os.getenv("DEEPSEEK_API_KEY"),
     base_url="https://api.deepseek.com"
 )
-def ask_deepseek(prompt):
+
+
+def call_llm(prompt):
     response = client.chat.completions.create(
         model="deepseek-chat",
         messages=[
             {"role": "user", "content": prompt}
-        ]
+        ],
+        temperature=0
     )
-    return response.choices[0].message.content
+    return response.choices[0].message.content.strip()
+
+
+def load_prompt(file_path):
+    with open(file_path, "r", encoding="utf-8") as file:
+        return file.read()
+
 
 def generate_sql(schema, question):
-    prompt = f"""
-You are a SQL expert.
+    template = load_prompt("prompts/sql_prompt.txt")
 
-Given the database schema below, generate a valid SQLite SQL query.
+    prompt = template.format(
+        schema=schema,
+        question=question
+    )
 
-Database schema:
-{schema}
+    return call_llm(prompt)
 
-User question:
-{question}
 
-Rules:
-- Return SQL only.
-- Do not explain.
-- Do not use markdown.
-"""
+def generate_business_insight(question, result):
+    result_str = result.to_string(index=False)
+    template = load_prompt("prompts/insight_prompt.txt")
 
-    return ask_deepseek(prompt)
+    prompt = template.format(
+        question=question,
+        result=result_str
+    )
+    return call_llm(prompt)
+
 
 if __name__ == "__main__":
     from database import get_schema, execute_sql
@@ -51,3 +63,7 @@ if __name__ == "__main__":
     result = execute_sql(sql_query)
     print("\nQuery Result:")
     print(result)
+
+    insight = generate_business_insight(question, result)
+    print("\nBusiness Insight:")
+    print(insight)

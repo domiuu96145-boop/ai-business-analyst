@@ -31,13 +31,20 @@ def preview_table(table_name, db_path="database/data.db"):
 # get database schema
 def get_schema(db_path="database/data.db"):
     conn = sqlite3.connect(db_path)
-    tables = pd.read_sql("SELECT name FROM sqlite_master WHERE type='table';",conn)
-    schema = {}
+    tables = pd.read_sql("SELECT name FROM sqlite_master WHERE type='table';", conn)
+
+    schema_text = ""
+
     for table_name in tables["name"]:
         columns = pd.read_sql(f"PRAGMA table_info({table_name});", conn)
-        schema[table_name] = columns[["name", "type"]]
+
+        schema_text += f"Table: {table_name}\n"
+        for _, row in columns.iterrows():
+            schema_text += f"- {row['name']} ({row['type']})\n"
+        schema_text += "\n"
+
     conn.close()
-    return schema
+    return schema_text
 
 # execute sql query
 def execute_sql(sql_query, db_path="database/data.db"):
