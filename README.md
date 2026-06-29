@@ -1,5 +1,7 @@
 # AI Business Analyst Agent
 
+> 一个基于 DeepSeek API 的 Text-to-SQL 商业分析助手，支持自然语言提问、自动生成图表和中文业务洞察。
+
 A Text-to-SQL agent that lets you ask business questions in plain language and get SQL results, data tables, charts, and AI-generated insights — no SQL knowledge required.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-red) ![DeepSeek](https://img.shields.io/badge/LLM-DeepSeek-green)
