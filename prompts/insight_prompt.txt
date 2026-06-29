@@ -24,7 +24,8 @@ Rules:
 * Limit response to 1–3 sentences only.
 * Keep the explanation concise, direct, and business-oriented.
 * Avoid overclaiming. Use cautious language such as "may indicate", "suggests", or "could reflect" when the result alone is not enough to confirm the cause.
+* Always respond in Chinese, regardless of the language of the question.
 
 Output:
 
-Return a short business insight only.
+Return a short business insight in Chinese only.

@@ -48,10 +48,13 @@ def get_schema(db_path="database/data.db"):
 
 # execute sql query
 def execute_sql(sql_query, db_path="database/data.db"):
-    conn = sqlite3.connect(db_path)
-    result = pd.read_sql(sql_query, conn)
-    conn.close()
-    return result
+    try:
+        conn = sqlite3.connect(db_path)
+        result = pd.read_sql(sql_query, conn)
+        conn.close()
+        return result
+    except Exception as e:
+        return None
 
 if __name__ == "__main__":
     csv_file = "sample_data/sales.csv"
